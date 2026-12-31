@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <!-- Rounded emblem card centered strictly inside Android 12's 160dp circular splash mask -->
+    <path
+        android:fillColor="#D8E2F4"
+        android:pathData="M108,82 H180 C196.5,82 210,95.5 210,112 V184 C210,200.5 196.5,214 180,214 H108 C91.5,214 78,200.5 78,184 V112 C78,95.5 91.5,82 108,82 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeColor="#DCE6F5"
+        android:pathData="M108,78 H180 C196.5,78 210,91.5 210,108 V180 C210,196.5 196.5,210 180,210 H108 C91.5,210 78,196.5 78,180 V108 C78,91.5 91.5,78 108,78 Z" />
+
+    <!-- Primary cobalt winding arrow -->
+    <path
+        android:pathData="M109,165 V127 C109,115 117,108 129,108 H159"
+        android:strokeWidth="12.5"
+        android:strokeColor="#2563EB"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#2563EB"
+        android:pathData="M180,108 L156,94 L156,122 Z" />
+
+    <!-- Counter-flowing emerald winding arrow -->
+    <path
+        android:pathData="M178,131 V157 C178,169 170,176 158,176 H132"
+        android:strokeWidth="12.5"
+        android:strokeColor="#10B981"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#10B981"
+        android:pathData="M111,176 L135,162 L135,190 Z" />
+
+    <!-- Center amber spark arrow -->
+    <path
+        android:pathData="M133,146 H145 C150.5,146 153.5,143 153.5,138 V134"
+        android:strokeWidth="15.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M133,146 H145 C150.5,146 153.5,143 153.5,138 V134.5"
+        android:strokeWidth="8.5"
+        android:strokeColor="#F59E0B"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M153.5,123.5 L145,136.5 L162,136.5 Z" />
+
+    <!-- Cyan origin dot -->
+    <path
+        android:fillColor="#0891B2"
+        android:pathData="M126.5,141.5 A4.5,4.5 0 1,1 126.49,141.5 Z" />
+</vector>

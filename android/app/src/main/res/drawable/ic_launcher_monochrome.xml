@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Cobalt path (monochrome) -->
+    <path
+        android:pathData="M29,67 V41 C29,33 35,28 43,28 H64"
+        android:strokeWidth="8.5"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M79,28 L62,18 L62,38 Z" />
+
+    <!-- Emerald path (monochrome) -->
+    <path
+        android:pathData="M77,44 V62 C77,70 71,75 63,75 H45"
+        android:strokeWidth="8.5"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M30,75 L47,65 L47,85 Z" />
+
+    <!-- Center spark arrow (monochrome) -->
+    <path
+        android:pathData="M46,54 H54 C58,54 60,52 60,48.5 V45.5"
+        android:strokeWidth="6.2"
+        android:strokeColor="#000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M60,38.5 L54,47.5 L66,47.5 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M41.5,51 A3,3 0 1,1 41.49,51 Z" />
+</vector>

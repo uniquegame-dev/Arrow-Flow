@@ -1,0 +1,416 @@
+@import "tailwindcss";
+
+:root {
+  --cw-bg: #FFFFFF;
+  --cw-surface: #F7F9FC;
+  --cw-text: #141418;
+  --cw-text-muted: #5B6272;
+  --cw-border: #E5E9F2;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--cw-bg);
+  color: var(--cw-text);
+  font-family: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mobile-friendly thin scrollbar for Levels & Settings */
+.cw-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(91, 98, 114, 0.26) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cw-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.cw-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cw-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(91, 98, 114, 0.26);
+  border-radius: 999px;
+}
+
+.cw-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(91, 98, 114, 0.42);
+}
+
+/* Hover feedback for Vivid SVG arrows */
+@media (hover: hover) {
+  .sm-snake-group:hover .sm-snake-body,
+  .sm-snake-group:hover .sm-snake-head {
+    filter: brightness(1.14);
+  }
+}
+
+/* Emerald hint pulse */
+@keyframes sm-hint-pulse {
+  0%, 100% {
+    stroke-opacity: 0.42;
+  }
+  50% {
+    stroke-opacity: 0.14;
+  }
+}
+
+.sm-hint-halo {
+  animation: sm-hint-pulse 1.05s ease-in-out infinite;
+}
+
+/* Heart lost shake */
+@keyframes cw-heart-shake {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.2) rotate(-13deg); }
+  45% { transform: scale(0.92) rotate(11deg); }
+  70% { transform: scale(1.06) rotate(-5deg); }
+}
+
+.cw-heart-lost {
+  animation: cw-heart-shake 360ms ease-out;
+}
+
+/* Victory trophy gentle pop */
+@keyframes cw-trophy-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translate3d(0, 8px, 0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08) translate3d(0, -2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.cw-trophy-pop {
+  animation: cw-trophy-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Modal & drawer entrances */
+@keyframes cw-modal-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.cw-modal-in {
+  animation: cw-modal-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sm-drawer-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sm-drawer-up {
+  animation: sm-drawer-up 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Combo pop */
+@keyframes cw-combo-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 6px, 0) scale(0.86);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(-50%, -2px, 0) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -20px, 0) scale(0.96);
+  }
+}
+
+.cw-combo-pop {
+  animation: cw-combo-pop 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Tactile casual game button press feedback */
+.af-btn-primary {
+  box-shadow: 0 4px 0 #1d4ed8, 0 10px 22px rgba(37, 99, 235, 0.22);
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 110ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.af-btn-primary:active {
+  transform: translate3d(0, 3px, 0);
+  box-shadow: 0 1px 0 #1d4ed8, 0 4px 10px rgba(37, 99, 235, 0.18);
+}
+
+.af-btn-secondary {
+  box-shadow: 0 3px 0 #d5deec, 0 4px 12px rgba(20, 30, 60, 0.05);
+  transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 110ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease;
+}
+
+.af-btn-secondary:active {
+  transform: translate3d(0, 2px, 0);
+  box-shadow: 0 1px 0 #d5deec;
+}
+
+/* Lightweight ambient float for home hero preview */
+@keyframes af-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.af-float {
+  animation: af-float 4.8s ease-in-out infinite;
+}
+
+/* Subtle transform/opacity background arrow drifts (unmounted outside Home) */
+@keyframes af-drift-up {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.08;
+  }
+  50% {
+    transform: translate3d(4px, -16px, 0);
+    opacity: 0.13;
+  }
+}
+
+@keyframes af-drift-down {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.075;
+  }
+  50% {
+    transform: translate3d(-5px, 15px, 0);
+    opacity: 0.125;
+  }
+}
+
+@keyframes af-drift-side {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.07;
+  }
+  50% {
+    transform: translate3d(12px, -6px, 0);
+    opacity: 0.12;
+  }
+}
+
+.af-drift-a {
+  animation: af-drift-up 14s ease-in-out infinite;
+}
+
+.af-drift-b {
+  animation: af-drift-down 18s ease-in-out infinite;
+}
+
+.af-drift-c {
+  animation: af-drift-side 16s ease-in-out infinite;
+}
+
+/* Subtle glow behind floating home preview panel */
+.af-preview-surface {
+  box-shadow:
+    0 20px 44px -18px rgba(37, 99, 235, 0.18),
+    0 8px 18px -10px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Compact section-unlock banner entrance */
+@keyframes af-banner-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.af-banner-pop {
+  animation: af-banner-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle pulse ring for tutorial clear arrow head */
+@keyframes af-tap-ring {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(1.16);
+  }
+}
+
+.af-tap-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: af-tap-ring 1.3s ease-in-out infinite;
+}
+
+/* Blocker arrow highlight pulse */
+@keyframes af-blocker-halo {
+  0% {
+    stroke-opacity: 0.15;
+  }
+  35% {
+    stroke-opacity: 0.45;
+  }
+  100% {
+    stroke-opacity: 0.25;
+  }
+}
+
+.af-blocker-halo {
+  animation: af-blocker-halo 360ms ease-out both;
+}
+
+/* Single non-overlapping combo & milestone HUD callout */
+@keyframes af-combo-milestone {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 6px, 0) scale(0.88);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1.03);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(-50%, -2px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -8px, 0) scale(0.96);
+  }
+}
+
+.af-combo-milestone {
+  animation: af-combo-milestone 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle screen transition (180ms GPU fade + scale) */
+@keyframes af-screen-enter {
+  0% {
+    opacity: 0.01;
+    transform: scale(0.986);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.af-screen-enter {
+  animation: af-screen-enter 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect both OS reduced-motion and in-app reduced-motion toggle */
+@media (prefers-reduced-motion: reduce) {
+  .sm-hint-halo,
+  .cw-heart-lost,
+  .cw-trophy-pop,
+  .cw-modal-in,
+  .sm-drawer-up,
+  .cw-combo-pop,
+  .af-float,
+  .af-drift-a,
+  .af-drift-b,
+  .af-drift-c,
+  .af-banner-pop,
+  .af-tap-ring,
+  .af-blocker-halo,
+  .af-combo-milestone,
+  .af-screen-enter {
+    animation: none !important;
+  }
+}
+
+[data-reduced-motion="1"] .sm-hint-halo,
+[data-reduced-motion="1"] .cw-heart-lost,
+[data-reduced-motion="1"] .cw-trophy-pop,
+[data-reduced-motion="1"] .cw-modal-in,
+[data-reduced-motion="1"] .sm-drawer-up,
+[data-reduced-motion="1"] .cw-combo-pop,
+[data-reduced-motion="1"] .af-float,
+[data-reduced-motion="1"] .af-drift-a,
+[data-reduced-motion="1"] .af-drift-b,
+[data-reduced-motion="1"] .af-drift-c,
+[data-reduced-motion="1"] .af-banner-pop,
+[data-reduced-motion="1"] .af-tap-ring,
+[data-reduced-motion="1"] .af-blocker-halo,
+[data-reduced-motion="1"] .af-combo-milestone,
+[data-reduced-motion="1"] .af-screen-enter {
+  animation: none !important;
+}
+
+[data-reduced-motion="1"] * {
+  transition-duration: 0.01ms !important;
+}
+
+/* Pause background & ambient CSS animations when WebView/tab is hidden */
+[data-app-hidden="1"] * {
+  animation-play-state: paused !important;
+}
+
+/* Adaptive visual quality: keep gameplay responsive on sustained slow devices */
+[data-visual-quality="low"] .af-float,
+[data-visual-quality="low"] .af-drift-a,
+[data-visual-quality="low"] .af-drift-b,
+[data-visual-quality="low"] .af-drift-c {
+  animation: none !important;
+}
+
+[data-visual-quality="low"] .backdrop-blur-\[2px\],
+[data-visual-quality="low"] .backdrop-blur-xs,
+[data-visual-quality="low"] .backdrop-blur-sm {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+[data-visual-quality="low"] .af-preview-surface {
+  box-shadow: 0 8px 18px -10px rgba(15, 23, 42, 0.08);
+}
+
