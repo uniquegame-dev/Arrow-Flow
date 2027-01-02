@@ -1,4 +1,4 @@
-# ArrowFlow — Android Build, Signing & Device Testing Guide (v0.8.1)
+# ArrowFlow — Android Build, Signing & Device Testing Guide (v0.8.2)
 
 This guide covers building, running, signing, and testing **ArrowFlow (`com.unique.arrowflow`)** on Windows using **Android Studio**, **Capacitor 8**, and **Gradle**.
 
@@ -11,8 +11,8 @@ This guide covers building, running, signing, and testing **ArrowFlow (`com.uniq
 | **Application Name** | ArrowFlow |
 | **Subtitle** | Colorful Arrow Puzzle |
 | **Application ID** | `com.unique.arrowflow` |
-| **Version Name** | `0.8.1` |
-| **Version Code** | `9` |
+| **Version Name** | `0.8.2` |
+| **Version Code** | `10` |
 | **Capacitor Version** | `8.7.2` (`@capacitor/core`, `@capacitor/cli`, `@capacitor/android`) |
 | **Minimum SDK (`minSdkVersion`)** | `26` (Android 8.0 Oreo) |
 | **Compile SDK (`compileSdkVersion`)** | `36` (Android 16) |

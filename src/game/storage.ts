@@ -4,7 +4,7 @@ import {
   SettingsState,
 } from './progression';
 
-export const APP_VERSION = '0.8.1';
+export const APP_VERSION = '0.8.2';
 
 export interface StorageLike {
   getItem: (key: string) => string | null;

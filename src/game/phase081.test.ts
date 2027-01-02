@@ -28,21 +28,21 @@ import {APP_VERSION} from './storage';
 const ROOT = path.resolve(process.cwd());
 
 test('Phase 08.1 version parity across app, package.json, Android Gradle, and build guide', () => {
-  assert.equal(APP_VERSION, '0.8.1');
+  assert.equal(APP_VERSION, '0.8.2');
 
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '0.8.1');
+  assert.equal(pkg.version, '0.8.2');
 
   const appGradle = fs.readFileSync(path.join(ROOT, 'android/app/build.gradle'), 'utf8');
-  assert.match(appGradle, /versionCode\s+9/);
-  assert.match(appGradle, /versionName\s+"0\.8\.1"/);
+  assert.match(appGradle, /versionCode\s+10/);
+  assert.match(appGradle, /versionName\s+"0\.8\.2"/);
 
   const guide = fs.readFileSync(
     path.join(ROOT, 'docs/ANDROID_BUILD_AND_TESTING_GUIDE.md'),
     'utf8',
   );
-  assert.ok(guide.includes('0.8.1'));
-  assert.ok(guide.includes('`9`'));
+  assert.ok(guide.includes('0.8.2'));
+  assert.ok(guide.includes('`10`'));
 });
 
 test('Phase 08.1 Free Play difficulty grids expand cleanly to 10x10..30x30 across all 15 shapes', () => {

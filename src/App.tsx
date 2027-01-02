@@ -14,7 +14,6 @@ import {
   Settings,
   Sparkles,
 } from 'lucide-react';
-import {AchievementToast} from './components/AchievementToast';
 import {HeartRow} from './components/HeartIcons';
 import {ParticleHandle, ParticleLayer} from './components/ParticleLayer';
 import {SnakeBoard, SnakeBoardHandle} from './components/SnakeBoard';
@@ -22,12 +21,9 @@ import type {StatisticsTab} from './components/StatisticsScreen';
 import {TitleScreen} from './components/TitleScreen';
 import {TutorialBanner, TutorialReadyModal} from './components/TutorialOverlay';
 import {
-  AchievementDefinition,
   AchievementsState,
   collectAllDailyDates,
   createDefaultAchievementsState,
-  evaluateAndUnlockAchievements,
-  saveAchievementsState,
 } from './game/achievements';
 import {cancelHaptics, soundEngine, triggerHapticPreset} from './game/audio';
 import {
@@ -41,8 +37,6 @@ import {
 import {subscribeVisualQuality} from './game/quality';
 import {CAMPAIGN_TOTAL_LEVELS} from './game/campaign';
 
-const loadAchievementsScreen = () =>
-  import('./components/AchievementsScreen').then((m) => ({default: m.AchievementsScreen}));
 const loadDailyPuzzleScreen = () =>
   import('./components/DailyPuzzleScreen').then((m) => ({default: m.DailyPuzzleScreen}));
 const loadFreePlaySetupScreen = () =>
@@ -57,7 +51,6 @@ const loadStatisticsScreen = () =>
   import('./components/StatisticsScreen').then((m) => ({default: m.StatisticsScreen}));
 const loadStatusModal = () => import('./components/StatusModal');
 
-const AchievementsScreen = lazy(loadAchievementsScreen);
 const DailyPuzzleScreen = lazy(loadDailyPuzzleScreen);
 const FreePlaySetupScreen = lazy(loadFreePlaySetupScreen);
 const LevelDrawer = lazy(loadLevelDrawer);
@@ -317,12 +310,6 @@ export default function App() {
   );
   const [unlockedSection, setUnlockedSection] = useState<number | null>(null);
   const [campaignMilestone, setCampaignMilestone] = useState<number | null>(null);
-  const [lastUnlockedAchievementNames, setLastUnlockedAchievementNames] = useState<
-    string[]
-  >([]);
-  const [achievementToastQueue, setAchievementToastQueue] = useState<
-    AchievementDefinition[]
-  >([]);
   const [settingsOpen, setSettingsOpen] = useState<boolean>(false);
   const [resetConfirmOpen, setResetConfirmOpen] = useState<boolean>(false);
   const [pendingConfirm, setPendingConfirm] =
@@ -551,7 +538,6 @@ export default function App() {
       void loadDailyPuzzleScreen().catch(() => {});
       void loadFreePlaySetupScreen().catch(() => {});
       void loadPlayerProfileScreen().catch(() => {});
-      void loadAchievementsScreen().catch(() => {});
       void loadStatisticsScreen().catch(() => {});
       void loadStatusModal().catch(() => {});
     };
@@ -702,12 +688,7 @@ export default function App() {
     setProfile(next);
   }, []);
 
-  const enqueueAchievementToasts = useCallback((unlocked: AchievementDefinition[]) => {
-    if (unlocked.length === 0) return;
-    setAchievementToastQueue((prev) => [...prev, ...unlocked]);
-    soundEngine.playAchievementUnlock();
-    triggerHapticPreset('achievement', settingsRef.current.hapticsEnabled);
-  }, []);
+
 
   const finalizeAttemptOutcome = useCallback((outcome: AttemptEndOutcome) => {
     const meta = sessionMetaRef.current;
@@ -770,28 +751,8 @@ export default function App() {
       if (params.extraNewBest || recRes.isNewComparableBest) {
         setIsNewBestRecord(true);
       }
-
-      const achRes = evaluateAndUnlockAchievements(
-        achievementsRef.current,
-        {
-          progression: params.nextProg,
-          modeStats: params.nextModes,
-          dailyState: params.nextDaily,
-          records: recRes.nextState,
-          todayUtcKey: params.event.dailyDateKey ?? currentDailyDateKeyRef.current,
-        },
-      );
-      if (achRes.newlyUnlocked.length > 0) {
-        achievementsRef.current = achRes.nextState;
-        saveAchievementsState(achRes.nextState);
-        setAchievements(achRes.nextState);
-        setLastUnlockedAchievementNames(achRes.newlyUnlocked.map((a) => a.name));
-        enqueueAchievementToasts(achRes.newlyUnlocked);
-      } else {
-        setLastUnlockedAchievementNames([]);
-      }
     },
-    [enqueueAchievementToasts],
+    [],
   );
 
   const showComboCallout = useCallback(
@@ -885,7 +846,6 @@ export default function App() {
       setIsTransformed(false);
       setUnlockedSection(null);
       setCampaignMilestone(null);
-      setLastUnlockedAchievementNames([]);
       setDrawerOpen(false);
       setSettingsOpen(false);
       setPendingConfirm(null);
@@ -1183,8 +1143,6 @@ export default function App() {
     setProfile(freshProfile);
     setRecords(freshRecords);
     setAchievements(freshAchievements);
-    setAchievementToastQueue([]);
-    setLastUnlockedAchievementNames([]);
     setCampaignMilestone(null);
     setResetConfirmOpen(false);
     performGoHome();
@@ -2152,15 +2110,12 @@ export default function App() {
             progression={progression}
             profileSummary={profileSummary}
             todayDailyCompleted={todayDailyCompleted}
-            dailyCurrentStreak={dailyStreakSummary.currentStreak}
             hapticsEnabled={settings.hapticsEnabled}
             reducedMotion={settings.reducedMotion}
             backgroundPaused={settingsOpen || drawerOpen}
             onStartCampaign={(lv) => startCampaignLevel(lv)}
             onOpenLevels={openLevelSelector}
-            onStartZen={startZenPuzzle}
             onOpenDaily={performOpenDailySetup}
-            onOpenFreePlay={performOpenFreePlaySetup}
             onOpenProfile={openProfileScreen}
             onOpenSettings={() => setSettingsOpen(true)}
             onPreviewBurst={handlePreviewBurst}
@@ -2177,27 +2132,7 @@ export default function App() {
               onBack={performGoHome}
               onUpdateDisplayName={updateProfileDisplayName}
               onUpdateAvatar={updateProfileAvatar}
-              onOpenAchievements={openAchievementsScreen}
-              onOpenStatistics={() => openStatisticsScreen('overview')}
-              onOpenRecords={() => openStatisticsScreen('records')}
               onRequestResetAll={() => setResetConfirmOpen(true)}
-            />
-          </Suspense>
-        </div>
-      )}
-
-      {activeScreen === 'achievements' && (
-        <div key="achievements-screen" className="af-screen-enter h-full w-full">
-          <Suspense fallback={<div className="h-dvh w-full bg-[#F8FAFC]" aria-hidden="true" />}>
-            <AchievementsScreen
-              achievements={achievements}
-              progression={progression}
-              modeStats={modeStats}
-              dailyState={dailyState}
-              records={records}
-              todayUtcKey={currentDailyDateKey}
-              hapticsEnabled={settings.hapticsEnabled}
-              onBack={openProfileScreen}
             />
           </Suspense>
         </div>
@@ -2654,7 +2589,6 @@ export default function App() {
                 maxHearts={MAX_HEARTS}
                 elapsedSeconds={elapsedSeconds}
                 bestCombo={Math.max(1, levelBestCombo)}
-                unlockedAchievementNames={lastUnlockedAchievementNames}
                 onReplay={restartCurrentPuzzle}
                 onOpenLevels={openLevelSelector}
                 onHome={performGoHome}
@@ -2669,7 +2603,6 @@ export default function App() {
                 isNewBestCombo={isNewBestRecord}
                 unlockedSection={unlockedSection}
                 campaignMilestone={campaignMilestone}
-                unlockedAchievementNames={lastUnlockedAchievementNames}
                 onNext={() =>
                   startCampaignLevel(
                     unlockedSection
@@ -2695,7 +2628,6 @@ export default function App() {
             <ZenCompleteModal
               shapeName={sessionMeta.shapeName}
               puzzlesCompleted={modeStats.zen.puzzlesCompleted}
-              unlockedAchievementNames={lastUnlockedAchievementNames}
               onNextPuzzle={startZenPuzzle}
               onReplay={restartCurrentPuzzle}
               onHome={performGoHome}
@@ -2717,7 +2649,6 @@ export default function App() {
               elapsedSeconds={elapsedSeconds}
               bestCombo={Math.max(1, levelBestCombo)}
               isNewPersonalBest={isNewBestRecord}
-              unlockedAchievementNames={lastUnlockedAchievementNames}
               onReplay={restartCurrentPuzzle}
               onHome={performGoHome}
             />
@@ -2738,7 +2669,6 @@ export default function App() {
               elapsedSeconds={elapsedSeconds}
               bestCombo={Math.max(1, levelBestCombo)}
               isNewPersonalBest={isNewBestRecord}
-              unlockedAchievementNames={lastUnlockedAchievementNames}
               onNewPuzzle={() => {
                 runtimeGenAbortRef.current?.abort();
                 const ctrl = new AbortController();
@@ -2779,13 +2709,6 @@ export default function App() {
           />
         </Suspense>
       )}
-
-      <AchievementToast
-        achievement={achievementToastQueue[0] ?? null}
-        remainingQueueCount={Math.max(0, achievementToastQueue.length - 1)}
-        reducedMotion={settings.reducedMotion}
-        onDismiss={() => setAchievementToastQueue((prev) => prev.slice(1))}
-      />
 
       <ParticleLayer ref={particlesRef} />
     </div>

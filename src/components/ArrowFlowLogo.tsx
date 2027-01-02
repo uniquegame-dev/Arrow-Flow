@@ -19,52 +19,31 @@ export function ArrowFlowMark({
 }) {
   return (
     <svg
-      viewBox="0 0 88 80"
+      viewBox="0 0 120 70"
       aria-hidden="true"
       className={`shrink-0 ${className}`}
     >
-      {/* Subtle floating back-shadow halo so mark reads crisply on soft Crystal Flow backdrops */}
-      <g opacity="0.14" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M16 57 V31 C16 21 23 15 33 15 H55" stroke="#1E3A8A" strokeWidth="11" transform="translate(0 3)" />
-        <path d="M70 30 V49 C70 59 63 65 53 65 H36" stroke="#065F46" strokeWidth="11" transform="translate(0 3)" />
-      </g>
+      {/* Top green winding arrow running across top, bending downward on the left */}
+      <path
+        d="M105 16 H24 Q14 16 14 26 V42"
+        fill="none"
+        stroke="#10B981"
+        strokeWidth="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <polygon points="14,56 4,41 24,41" fill="#10B981" stroke="none" />
 
-      {/* Primary cobalt winding arrow turning cleanly up-and-right */}
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path
-          d="M16 55 V29 C16 20 23 14 32 14 H56"
-          stroke="#2563EB"
-          strokeWidth="11"
-        />
-        <polygon points="73,14 53,2.5 53,25.5" fill="#2563EB" stroke="none" />
-      </g>
-
-      {/* Counter-flowing emerald winding arrow wrapping cleanly underneath */}
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path
-          d="M70 29 V49 C70 58 63 64 54 64 H34"
-          stroke="#10B981"
-          strokeWidth="11"
-        />
-        <polygon points="17,64 37,52.5 37,75.5" fill="#10B981" stroke="none" />
-      </g>
-
-      {/* Crisp center spark arrow connecting the flow */}
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path
-          d="M36 41 H45 C49.5 41 52 38.5 52 34.5 V31.5"
-          stroke="#FFFFFF"
-          strokeWidth="14"
-        />
-        <path
-          d="M36 41 H45 C49.5 41 52 38.5 52 34.5 V32"
-          stroke="#F59E0B"
-          strokeWidth="7.5"
-        />
-        <polygon points="52,23 44.5,34.5 59.5,34.5" fill="#EC4899" stroke="none" />
-      </g>
-
-      <circle cx="32" cy="41" r="3.5" fill="#0891B2" />
+      {/* Bottom blue winding arrow running across bottom, bending upward on the right */}
+      <path
+        d="M15 54 H96 Q106 54 106 44 V28"
+        fill="none"
+        stroke="#2563EB"
+        strokeWidth="10"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <polygon points="106,14 96,29 116,29" fill="#2563EB" stroke="none" />
     </svg>
   );
 }

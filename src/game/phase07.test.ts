@@ -67,7 +67,7 @@ function createMemoryStorage(initial: Record<string, string> = {}): StorageLike 
 }
 
 test('Phase 07 version and pure-JS SampledTrack arc-length & tangent evaluator', () => {
-  assert.equal(APP_VERSION, '0.8.1');
+  assert.equal(APP_VERSION, '0.8.2');
 
   const multiTurnSnake = {
     id: 1,

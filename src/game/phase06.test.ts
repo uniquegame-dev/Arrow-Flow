@@ -113,7 +113,7 @@ function makeCompletionEvent(overrides: Partial<CompletionEvent> = {}): Completi
 }
 
 test('Phase 06 version and profile display name sanitization & persistence', () => {
-  assert.equal(APP_VERSION, '0.8.1');
+  assert.equal(APP_VERSION, '0.8.2');
   assert.equal(sanitizeDisplayName(''), DEFAULT_DISPLAY_NAME);
   assert.equal(sanitizeDisplayName('   \n\t  '), DEFAULT_DISPLAY_NAME);
   assert.equal(sanitizeDisplayName(null), DEFAULT_DISPLAY_NAME);

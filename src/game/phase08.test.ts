@@ -19,10 +19,10 @@ import {APP_VERSION} from './storage';
 const ROOT = path.resolve(process.cwd());
 
 test('Phase 08 version and native Capacitor configuration are consistent', () => {
-  assert.equal(APP_VERSION, '0.8.1');
+  assert.equal(APP_VERSION, '0.8.2');
 
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-  assert.equal(pkg.version, '0.8.1');
+  assert.equal(pkg.version, '0.8.2');
   assert.ok(pkg.dependencies['@capacitor/core']);
   assert.ok(pkg.dependencies['@capacitor/android']);
   assert.ok(pkg.dependencies['@capacitor/app']);
@@ -50,8 +50,8 @@ test('Phase 08 Android Gradle, Manifest, Icons, and Splash assets match release 
 
   const appGradle = fs.readFileSync(path.join(ROOT, 'android/app/build.gradle'), 'utf8');
   assert.ok(appGradle.includes('applicationId "com.unique.arrowflow"'));
-  assert.match(appGradle, /versionCode\s+9/);
-  assert.match(appGradle, /versionName\s+"0\.8\.1"/);
+  assert.match(appGradle, /versionCode\s+10/);
+  assert.match(appGradle, /versionName\s+"0\.8\.2"/);
   assert.ok(appGradle.includes('minifyEnabled true'));
   assert.ok(appGradle.includes('shrinkResources true'));
 

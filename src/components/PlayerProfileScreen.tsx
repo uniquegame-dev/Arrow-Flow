@@ -1,13 +1,9 @@
 import {useState} from 'react';
 import {
-  Award,
-  BarChart3,
   Check,
   ChevronLeft,
-  ChevronRight,
   Pencil,
   Trash2,
-  Trophy,
   X,
 } from 'lucide-react';
 import {soundEngine, triggerHapticPreset} from '../game/audio';
@@ -26,9 +22,6 @@ interface PlayerProfileScreenProps {
   onBack: () => void;
   onUpdateDisplayName: (name: string) => void;
   onUpdateAvatar: (avatarId: PlayerAvatarId) => void;
-  onOpenAchievements: () => void;
-  onOpenStatistics: () => void;
-  onOpenRecords: () => void;
   onRequestResetAll: () => void;
 }
 
@@ -38,9 +31,6 @@ export function PlayerProfileScreen({
   onBack,
   onUpdateDisplayName,
   onUpdateAvatar,
-  onOpenAchievements,
-  onOpenStatistics,
-  onOpenRecords,
   onRequestResetAll,
 }: PlayerProfileScreenProps) {
   const [editingName, setEditingName] = useState(false);
@@ -97,7 +87,7 @@ export function PlayerProfileScreen({
 
       {/* Scrollable Body */}
       <main
-        className="cw-scroll min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6"
+        className="cw-scroll min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6"
         style={{paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))'}}
       >
         <div className="mx-auto flex w-full max-w-lg flex-col gap-4">
@@ -125,14 +115,8 @@ export function PlayerProfileScreen({
                       >
                         {summary.displayName}
                       </h2>
-                      <p
-                        className="mt-0.5 text-xs font-extrabold text-[#2563EB]"
-                        data-testid="profile-player-title"
-                      >
-                        {summary.title.title}
-                        {summary.nextTitle
-                          ? ` · Next at ${summary.nextTitle.minAchievements} achievements`
-                          : ' · Top Title'}
+                      <p className="mt-0.5 text-xs font-medium text-[#7A8294]">
+                        Player profile &amp; avatar
                       </p>
                     </div>
                     <button
@@ -203,7 +187,7 @@ export function PlayerProfileScreen({
             </div>
 
             {/* Avatar Selector Strip */}
-            <div className="mt-4 border-t border-[#EEF1F7] pt-3.5">
+            <div className="mt-5 border-t border-[#EEF1F7] pt-4">
               <p className="mb-2 text-[11px] font-bold tracking-wider text-[#7A8294] uppercase">
                 Profile Icon
               </p>
@@ -243,159 +227,6 @@ export function PlayerProfileScreen({
             </div>
           </section>
 
-          {/* Summary 2x2 Grid */}
-          <section
-            className="grid grid-cols-2 gap-3"
-            aria-label="Player progression highlights"
-          >
-            <div className="rounded-2xl border border-[#DDE6F4] bg-white px-4 py-3.5">
-              <div className="text-[11px] font-bold tracking-wider text-[#7A8294] uppercase">
-                Puzzles Solved
-              </div>
-              <div
-                className="mt-1 text-2xl font-black text-[#141418] tabular-nums"
-                data-testid="profile-total-puzzles"
-              >
-                {summary.totalPuzzlesCompleted}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-[#DDE6F4] bg-white px-4 py-3.5">
-              <div className="text-[11px] font-bold tracking-wider text-[#7A8294] uppercase">
-                Best Combo
-              </div>
-              <div className="mt-1 text-2xl font-black text-[#10B981] tabular-nums">
-                {summary.bestComboAllModes > 0 ? `${summary.bestComboAllModes}×` : '—'}
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-[#DDE6F4] bg-white px-4 py-3.5">
-              <div className="text-[11px] font-bold tracking-wider text-[#7A8294] uppercase">
-                Daily Streak
-              </div>
-              <div className="mt-1 text-2xl font-black text-[#EA580C] tabular-nums">
-                {summary.dailyStreak.currentStreak}d
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-[#DDE6F4] bg-white px-4 py-3.5">
-              <div className="text-[11px] font-bold tracking-wider text-[#7A8294] uppercase">
-                Achievements
-              </div>
-              <div
-                className="mt-1 text-2xl font-black text-[#D97706] tabular-nums"
-                data-testid="profile-achievement-count"
-              >
-                {summary.achievementsUnlocked}/{summary.achievementsTotal}
-              </div>
-            </div>
-          </section>
-
-          {/* Campaign Progress Bar */}
-          <section className="rounded-2xl border border-[#DDE6F4] bg-white p-4">
-            <div className="flex items-baseline justify-between gap-2">
-              <div>
-                <h3 className="text-sm font-black text-[#141418]">Campaign Progress</h3>
-                <p className="text-xs font-semibold text-[#5B6272]">
-                  Section {summary.currentSectionId} · {summary.currentSectionTitle}
-                </p>
-              </div>
-              <div className="text-sm font-black text-[#2563EB] tabular-nums">
-                {summary.campaignCompleted}/{summary.campaignTotal} ({summary.campaignPercent}%)
-              </div>
-            </div>
-            <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#EEF2F9]">
-              <div
-                className="h-full rounded-full bg-[#2563EB] transition-all"
-                style={{width: `${summary.campaignPercent}%`}}
-              />
-            </div>
-          </section>
-
-          {/* Navigation Rows */}
-          <section className="overflow-hidden rounded-2xl border border-[#DDE6F4] bg-white divide-y divide-[#EEF1F7]">
-            <button
-              type="button"
-              onClick={() => {
-                soundEngine.unlockFromGesture();
-                soundEngine.playButtonPress();
-                triggerHapticPreset('button', hapticsEnabled);
-                onOpenAchievements();
-              }}
-              data-testid="profile-nav-achievements"
-              className="flex min-h-[58px] w-full cursor-pointer items-center justify-between px-4 py-3 text-left transition-colors hover:bg-[#F7FAFF]"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFFBEB] text-[#D97706]">
-                  <Award className="h-5 w-5" />
-                </span>
-                <div>
-                  <div className="text-sm font-extrabold text-[#141418]">
-                    Achievements
-                  </div>
-                  <div className="text-xs font-medium text-[#5B6272] tabular-nums">
-                    {summary.achievementsUnlocked} of {summary.achievementsTotal} unlocked
-                  </div>
-                </div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-[#7A8294]" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                soundEngine.unlockFromGesture();
-                soundEngine.playButtonPress();
-                triggerHapticPreset('button', hapticsEnabled);
-                onOpenStatistics();
-              }}
-              data-testid="profile-nav-statistics"
-              className="flex min-h-[58px] w-full cursor-pointer items-center justify-between px-4 py-3 text-left transition-colors hover:bg-[#F7FAFF]"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
-                  <BarChart3 className="h-5 w-5" />
-                </span>
-                <div>
-                  <div className="text-sm font-extrabold text-[#141418]">
-                    Detailed Statistics
-                  </div>
-                  <div className="text-xs font-medium text-[#5B6272]">
-                    Campaign, Zen, Daily &amp; Free Play breakdowns
-                  </div>
-                </div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-[#7A8294]" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                soundEngine.unlockFromGesture();
-                soundEngine.playButtonPress();
-                triggerHapticPreset('button', hapticsEnabled);
-                onOpenRecords();
-              }}
-              data-testid="profile-nav-records"
-              className="flex min-h-[58px] w-full cursor-pointer items-center justify-between px-4 py-3 text-left transition-colors hover:bg-[#F7FAFF]"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#059669]">
-                  <Trophy className="h-5 w-5" />
-                </span>
-                <div>
-                  <div className="text-sm font-extrabold text-[#141418]">
-                    Personal Records
-                  </div>
-                  <div className="text-xs font-medium text-[#5B6272]">
-                    Best times, combos, streaks &amp; clean sweeps
-                  </div>
-                </div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-[#7A8294]" />
-            </button>
-          </section>
-
           {/* Isolated Reset All Data Control */}
           <section className="pt-2">
             <button
@@ -407,7 +238,7 @@ export function PlayerProfileScreen({
                 onRequestResetAll();
               }}
               data-testid="profile-reset-data-button"
-              className="flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-[#FECACA] bg-white px-4 py-2.5 text-xs font-bold text-[#DC2626] transition-colors hover:bg-[#FEF2F2]"
+              className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-2xl border border-[#FECACA] bg-white px-4 py-3 text-xs font-bold text-[#DC2626] transition-colors hover:bg-[#FEF2F2]"
             >
               <Trash2 className="h-4 w-4" />
               <span>Reset All Local Game Data</span>

@@ -57,7 +57,7 @@ function createMemoryStorage(initial: Record<string, string> = {}): StorageLike 
 }
 
 test('Phase 05 mode configuration centralizes distinct rules across all 4 modes', () => {
-  assert.equal(APP_VERSION, '0.8.1');
+  assert.equal(APP_VERSION, '0.8.2');
   const campaign = getGameModeConfig('campaign');
   const zen = getGameModeConfig('zen');
   const daily = getGameModeConfig('daily');
